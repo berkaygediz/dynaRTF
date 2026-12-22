@@ -1,0 +1,53 @@
+[project]
+name = "dynartf"
+dynamic = ["version"]
+description = "RTF and MSG to HTML converter: native RTF state machine, encapsulated HTML RTF, hex images, .msg via extract-msg."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Berkay Gediz" }]
+keywords = ["rtf", "msg", "html", "converter"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+dependencies = [
+    "compressed-rtf>=1.0.7",
+    "extract-msg>=0.55.0",
+    "rtfparse>=0.9.5",
+]
+
+[project.optional-dependencies]
+wmf = ["pillow>=12.2.0"]
+profiling = ["memory-profiler>=0.61.0"]
+
+[project.urls]
+Homepage = "https://github.com/berkaygediz/dynaRTF"
+Repository = "https://github.com/berkaygediz/dynaRTF"
+Issues = "https://github.com/berkaygediz/dynaRTF/issues"
+Changelog = "https://github.com/berkaygediz/dynaRTF/releases"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dynartf"]
+
+[tool.hatch.version]
+path = "src/dynartf/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/README.md",
+    "/LICENSE",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]
